@@ -1,26 +1,152 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* Import fonts - exactly as in original */
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;700;800&family=Nunito:wght@400;600;700;800&display=swap');
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css');
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  body {
+    font-family: 'Nunito', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #F5F5F5; /* soft-gray */
+    color: #424242; /* text-dark */
+    line-height: 1.7;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Baloo 2', cursive;
+    color: #3F51B5; /* deep-blue */
+    margin-top: 0;
+    font-weight: 800;
+  }
+
+  p {
+    margin-bottom: 1.5em;
+    font-size: 1.1em;
+  }
+
+  a {
+    text-decoration: none;
+    color: inherit;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .container-custom {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+  
+  .section-padding {
+    padding: 80px 0;
+  }
+  
+  .section-card {
+    background-color: #FFFFFF;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+  }
+  
+  .btn {
+    display: inline-block;
+    padding: 15px 30px;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 1.1em;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: none;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  
+  .btn-primary {
+    background-color: white;
+    color: #3F51B5;
+  }
+  
+  .btn-secondary {
+    background-color: white;
+    color: #3F51B5;
+  }
+  
+  .btn-primary:hover,
+  .btn-secondary:hover {
+    background-color: #3F51B5;
+    color: #FFFFFF;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+    transform: translateY(-2px);
+  }
 }
+
+@layer utilities {
+  .anim-on-scroll {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+  }
+  
+  .anim-on-scroll.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+  
+  .school-card, .number-item, .location-card {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  }
+  
+  .is-visible .school-card,
+  .is-visible .number-item,
+  .is-visible .location-card {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  #schools.is-visible .school-card:nth-child(1) { transition-delay: 0.1s; }
+  #schools.is-visible .school-card:nth-child(2) { transition-delay: 0.2s; }
+  #schools.is-visible .school-card:nth-child(3) { transition-delay: 0.3s; }
+  
+  #numbers.is-visible .number-item:nth-child(1) { transition-delay: 0.1s; }
+  #numbers.is-visible .number-item:nth-child(2) { transition-delay: 0.2s; }
+  #numbers.is-visible .number-item:nth-child(3) { transition-delay: 0.3s; }
+  
+  #locations.is-visible .location-card:nth-child(1) { transition-delay: 0.1s; }
+  #locations.is-visible .location-card:nth-child(2) { transition-delay: 0.2s; }
+  #locations.is-visible .location-card:nth-child(3) { transition-delay: 0.3s; }
+  
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  @keyframes drawLine {
+    to { width: 70px; }
+  }
+  
+  @keyframes contentFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  
+  .animate-fade-in-up {
+    animation: fadeInUp 0.8s forwards cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  
+  .animate-draw-line {
+    animation: drawLine 0.8s forwards cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  
+  .animate-content-fade {
+    animation: contentFadeIn 0.5s ease-in-out forwards;
+  }
+}
+
