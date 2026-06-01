@@ -1,10 +1,10 @@
 // components/Footer.jsx
 "use client";
 
-import { useEffect, useRef } from "react";
 import Link from "next/link";
+import { useEffect, useRef } from "react";
 
-export default function Footer() {
+const Footer = () => {
   const footerRef = useRef(null);
 
   useEffect(() => {
@@ -14,32 +14,31 @@ export default function Footer() {
       yearSpan.textContent = new Date().getFullYear();
     }
 
-    // Animation for Footer on Scroll
-    const footer = footerRef.current;
-    if (footer) {
-      footer.classList.add("anim-on-scroll");
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("is-visible");
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.1 }
-      );
-      observer.observe(footer);
+    // Intersection Observer for scroll animations
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
 
-      return () => {
-        observer.disconnect();
-      };
+    if (footerRef.current) {
+      observer.observe(footerRef.current);
     }
+
+    return () => {
+      observer.disconnect();
+    };
   }, []);
 
   return (
     <>
-      <style jsx>{`
+      <style jsx global>{`
         footer {
           background-color: var(--pure-white);
           color: var(--text-dark);
@@ -50,144 +49,93 @@ export default function Footer() {
         }
 
         .container {
-          max-width: 1100px;
+          max-width: 1200px;
           margin: 0 auto;
-          padding: 0 20px;
+          padding: 0 30px;
         }
 
         .footer-grid {
           display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+          grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
           gap: 40px;
           margin-bottom: 50px;
           text-align: left;
+        }
+
+        .footer-column {
+          padding: 0 10px;
         }
 
         .footer-column h3 {
           color: var(--deep-blue);
           margin-bottom: 25px;
           font-size: 1.5em;
-          font-family: "Baloo 2", cursive;
+          font-weight: 700;
           position: relative;
           display: inline-block;
         }
 
-        .footer-column h3:after {
-          content: "";
-          position: absolute;
-          bottom: -8px;
-          left: 0;
-          width: 40px;
-          height: 3px;
-          background-color: var(--cuddle-pink);
-          border-radius: 2px;
-          transition: width 0.3s ease;
-        }
-
-        .footer-column:hover h3:after {
-          width: 70px;
-        }
-
+      
         .footer-column .footer-logo-img {
-          height: 65px;
+          height: 70px;
           margin-bottom: 20px;
-          transition: transform 0.3s ease;
-        }
-
-        .footer-column:hover .footer-logo-img {
-          transform: scale(1.05);
         }
 
         .footer-column p {
           font-size: 1em;
           color: var(--text-dark);
-          margin-bottom: 15px;
-          font-family: "Nunito", sans-serif;
+          margin-bottom: 20px;
           line-height: 1.6;
         }
 
-        /* Menu items - line by line */
-        .footer-menu {
-          list-style: none;
-          padding: 0;
-          margin: 0;
-        }
-
-        .footer-menu li {
-          margin-bottom: 12px;
-        }
-
-        .footer-menu a {
+        .footer-column a {
           color: var(--text-dark);
-          display: inline-block;
-          margin-bottom: 0;
+          display: block;
+          margin-bottom: 12px;
           font-size: 0.95em;
           transition: all 0.3s ease;
           text-decoration: none;
-          font-family: "Nunito", sans-serif;
-          position: relative;
         }
 
-        .footer-menu a:hover {
+        .footer-column a:hover {
           color: var(--cuddle-pink);
           transform: translateX(5px);
         }
 
-        /* Location text - no hover effect on the whole block */
-        .location-text {
-          font-size: 0.95em;
-          color: var(--text-dark);
-          font-family: "Nunito", sans-serif;
-          line-height: 1.8;
-          margin: 0;
-        }
-
-        .location-text strong {
-          color: var(--deep-blue);
-          font-weight: 700;
-          display: block;
-          margin-bottom: 10px;
-          font-size: 1.05em;
-        }
-
-        /* Social icons */
         .social-icons {
-          display: flex;
-          gap: 12px;
           margin-top: 15px;
+          display: flex;
+          gap: 15px;
           flex-wrap: wrap;
         }
 
         .social-icons a {
-          display: flex;
+          display: inline-flex;
           align-items: center;
           justify-content: center;
-          width: 38px;
-          height: 38px;
-          background-color: var(--soft-gray);
+          width: 40px;
+          height: 40px;
+       
           color: var(--deep-blue);
-          border-radius: 50%;
           font-size: 1.2em;
+          margin: 0;
+          border-radius: 50%;
           transition: all 0.3s ease;
           text-decoration: none;
-          margin: 0;
         }
 
         .social-icons a:hover {
-          background-color: var(--cuddle-pink);
-          color: var(--pure-white);
+          color: var(--cuddle-pink);
           transform: translateY(-3px);
-          box-shadow: 0 5px 10px rgba(232, 105, 98, 0.3);
         }
 
-        /* Footer bottom */
         .footer-bottom {
           display: flex;
           justify-content: space-between;
           align-items: center;
           flex-wrap: wrap;
-          gap: 15px;
-          padding-top: 25px;
+          gap: 20px;
+          padding-top: 30px;
           border-top: 1px solid #e0e0e0;
         }
 
@@ -197,15 +145,10 @@ export default function Footer() {
           font-size: 0.9em;
           margin: 0;
           text-decoration: none;
-          transition: all 0.3s ease;
+          transition: color 0.3s ease;
         }
 
         .footer-bottom a:hover {
-          color: var(--cuddle-pink);
-          transform: translateX(3px);
-        }
-
-        .footer-bottom .copyright-text:hover {
           color: var(--cuddle-pink);
         }
 
@@ -220,103 +163,135 @@ export default function Footer() {
           transform: none;
         }
 
+        /* Make sure CSS variables are defined */
+        :root {
+          --cuddle-pink: #e86962;
+          --sunny-yellow: #ffecb3;
+          --happy-green: #c8e6c9;
+          --sky-blue: #bbdefb;
+          --warm-orange: #ffccbc;
+          --pure-white: #ffffff;
+          --soft-gray: #f5f5f5;
+          --text-dark: #424242;
+          --deep-blue: #3f51b5;
+        }
+
         @media (max-width: 768px) {
           footer {
-            padding: 40px 20px;
-            margin-left: 10px;
-            margin-right: 10px;
+            padding: 50px 0 30px;
+            margin: 30px 15px;
           }
+
+          .container {
+            padding: 0 20px;
+          }
+
           .footer-grid {
             grid-template-columns: 1fr;
-            text-align: center;
             gap: 35px;
+            text-align: center;
           }
-          .footer-column h3:after {
+
+          .footer-column {
+            text-align: center;
+            padding: 0;
+          }
+
+          .footer-column h3::after {
             left: 50%;
             transform: translateX(-50%);
           }
-          .footer-column:hover h3:after {
-            width: 70px;
-            left: 50%;
-            transform: translateX(-50%);
+
+          .footer-column a {
+            display: inline-block;
+            margin: 8px 0;
           }
-          .footer-menu a:hover {
-            transform: translateX(0) scale(1.05);
+
+          .footer-column a:hover {
+            transform: translateX(0) translateY(-2px);
           }
+
           .social-icons {
             justify-content: center;
           }
+
           .footer-bottom {
             justify-content: center;
             text-align: center;
             flex-direction: column-reverse;
           }
         }
+
+        @media (max-width: 480px) {
+          .container {
+            padding: 0 15px;
+          }
+
+          .footer-grid {
+            gap: 30px;
+          }
+
+          .footer-column h3 {
+            font-size: 1.3em;
+          }
+
+          .footer-column .footer-logo-img {
+            height: 60px;
+          }
+        }
       `}</style>
 
-      <footer ref={footerRef}>
+      <footer className="anim-on-scroll" ref={footerRef}>
         <div className="container">
           <div className="footer-grid">
-            {/* Brand Column */}
             <div className="footer-column">
+              <h3>Cuddle Crew</h3>
               <img
                 src="/Cuddle_Crew_Logo.svg"
                 alt="Cuddle Crew Logo"
                 className="footer-logo-img"
               />
-              <h3>Cuddle Crew</h3>
-             
-              <p style={{ marginTop: "15px", fontSize: "0.9em", color: "var(--cuddle-pink)", fontWeight: "700" }}>
-                Nurturing Little Hearts, Building Bright Futures.
-              </p>
+              <p>Nurturing Little Hearts, Building Bright Futures.</p>
             </div>
-
-            {/* Explore Column - Menu items line by line */}
             <div className="footer-column">
               <h3>Explore</h3>
-              <ul className="footer-menu">
-                <li><Link href="/">Home</Link></li>
-                <li><Link href="/about">About Us</Link></li>
-                <li><Link href="/gallery">Gallery</Link></li>
-                <li><Link href="/contact">Contact Us</Link></li>
-                <li><Link href="/admission">Apply for Admission</Link></li>
-                <li><Link href="/privacy-policy">Privacy Policy</Link></li>
-              </ul>
+              <Link href="/">Home</Link>
+              <Link href="/about">About Us</Link>
+              <Link href="/gallery">Gallery</Link>
+              <Link href="/contact">Contact Us</Link>
+              <Link href="/privacy-policy">Privacy Policy</Link>
             </div>
-
-            {/* Location Column - No hover effect on entire block */}
             <div className="footer-column">
               <h3>Location</h3>
-              <div className="location-text">
-                <strong>Ahmedabad Office</strong>
-                A-1, Drive In Tenaments, Thaltej Road,<br />
-                Ahmedabad, Ahmadabad City,<br />
-                Gujarat, India - 380054
-              </div>
+              <Link href="/#locations">
+                Ahmedabad Office
+                <br />
+                <span style={{ fontSize: "0.9em", display: "inline-block", marginTop: "5px" }}>
+                  A-1, Drive In Tenaments, Thaltej Road,
+                  <br />
+                  Ahmedabad, Gujarat, India - 380054
+                </span>
+              </Link>
             </div>
-
-            {/* Connect Column */}
             <div className="footer-column">
               <h3>Connect</h3>
               <p>Follow us on social media!</p>
               <div className="social-icons">
-                <a href="#" aria-label="Facebook">
+                <a href="#" aria-label="Facebook" target="_blank" rel="noopener noreferrer">
                   <i className="fab fa-facebook-f"></i>
                 </a>
-                <a href="#" aria-label="Instagram">
+                <a href="#" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
                   <i className="fab fa-instagram"></i>
                 </a>
-                <a href="#" aria-label="LinkedIn">
+                <a href="#" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
                   <i className="fab fa-linkedin-in"></i>
                 </a>
-                <a href="#" aria-label="YouTube">
+                <a href="#" aria-label="YouTube" target="_blank" rel="noopener noreferrer">
                   <i className="fab fa-youtube"></i>
                 </a>
               </div>
             </div>
           </div>
-
-          {/* Footer Bottom */}
           <div className="footer-bottom">
             <Link href="/privacy-policy">Privacy Policy</Link>
             <p className="copyright-text">
@@ -327,4 +302,6 @@ export default function Footer() {
       </footer>
     </>
   );
-}
+};
+
+export default Footer;

@@ -4,7 +4,7 @@ import Link from 'next/link'
 
 const CareersSection = () => {
   return (
-    <section id="careers" className="section-padding top-10 text-center relative z-10 bg-pure-white rounded-2xl shadow-lg section-spacing">
+    <section id="careers" className="section-padding top-10 mb-20 text-center relative z-10 bg-pure-white rounded-2xl shadow-lg section-spacing">
       <div className="container max-w-[1100px] mx-auto px-5">
         <h2 className="section-title text-3xl md:text-5xl text-deep-blue mb-4 md:mb-20 relative inline-block">
           Grow With Us!
