@@ -6,10 +6,10 @@ const CareersSection = () => {
   return (
     <section id="careers" className="section-padding top-10 mb-20 text-center relative z-10 bg-pure-white rounded-2xl shadow-lg section-spacing">
       <div className="container max-w-[1100px] mx-auto px-5">
-        <h2 className="section-title text-3xl md:text-5xl text-deep-blue mb-4 md:mb-20 relative inline-block">
-          Grow With Us!
-           <span className="absolute bottom-[-25px] left-1/2 -translate-x-1/2 w-0 h-1.5 bg-cuddle-pink rounded-full group-[.is-visible]/section:w-[70px] animate-draw-line"></span>
-      </h2>
+       <h2 className="section-title text-3xl md:text-5xl text-deep-blue mb-8 md:mb-20 relative inline-block">
+  Grow with Us 
+  <span className="absolute bottom-[-15px] md:bottom-[-25px] left-1/2 -translate-x-1/2 w-0 h-1.5 bg-cuddle-pink rounded-full group-[.is-visible]/section:w-[70px] animate-draw-line"></span>
+</h2>
         <p className="text-base md:text-lg text-text-dark max-w-[750px] mx-auto mb-8 md:mb-10">
           Passionate about nurturing young minds? Join the Cuddle Crew team and make a difference!
         </p>

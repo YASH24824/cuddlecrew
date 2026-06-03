@@ -6,6 +6,7 @@ import { useEffect, useRef } from "react";
 
 const Footer = () => {
   const footerRef = useRef(null);
+  
 
   useEffect(() => {
     // Set current year in footer
@@ -39,6 +40,109 @@ const Footer = () => {
   return (
     <>
       <style jsx global>{`
+      @media (max-width: 768px) {
+  footer {
+    padding: 50px 0 30px;
+    margin: 30px 15px;
+  }
+
+  .container {
+    padding: 0 20px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+    text-align: center;
+  }
+
+  .footer-column {
+    text-align: center;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .footer-column h3 {
+    text-align: center;
+  }
+
+  .footer-column a,
+  .footer-column p {
+    text-align: center;
+    width: 100%;
+  }
+
+  .footer-column a {
+    display: block;
+    margin: 8px 0;
+    word-break: break-word;
+  }
+
+  .footer-column a:hover {
+    transform: translateY(-2px);
+  }
+
+  .footer-column .footer-logo-img {
+    margin: 0 auto 20px;
+  }
+
+  .social-icons {
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .footer-bottom {
+    justify-content: center;
+    text-align: center;
+    flex-direction: column-reverse;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  footer {
+    margin: 20px 10px;
+    padding: 40px 0 25px;
+  }
+
+  .container {
+    padding: 0 15px;
+  }
+
+  .footer-grid {
+    gap: 30px;
+  }
+
+  .footer-column h3 {
+    font-size: 1.3em;
+  }
+
+  .footer-column .footer-logo-img {
+    height: 60px;
+  }
+
+  .footer-column p,
+  .footer-column a {
+    font-size: 0.9rem;
+  }
+
+  .social-icons {
+    gap: 12px;
+  }
+
+  .social-icons a {
+    width: 36px;
+    height: 36px;
+    font-size: 1rem;
+  }
+}
+  .footer-column {
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
         footer {
           background-color: var(--pure-white);
           color: var(--text-dark);
@@ -300,8 +404,11 @@ const Footer = () => {
           </div>
         </div>
       </footer>
+      
     </>
+    
   );
+  
 };
 
 export default Footer;

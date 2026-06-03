@@ -1,12 +1,7 @@
 import './globals.css'
 import ScrollAnimation from '@/components/ScrollAnimation'
 
-export const metadata = {
-  title: 'CUDDLE CREW - Where Little Hearts Grow',
-  description: 'Where tiny hands discover, bright minds blossom, and every giggle is a step towards greatness!',
-  keywords: 'preschool, kindergarten, early childhood education, childcare, daycare',
-  viewport: 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no',
-}
+
 
 export default function RootLayout({ children }) {
   return (

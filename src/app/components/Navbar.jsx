@@ -12,6 +12,7 @@ const Navbar = () => {
 
   const pathname = usePathname()
 
+  
   useEffect(() => {
     const handleScroll = () => {
       const scrollPos = window.scrollY
@@ -144,9 +145,16 @@ const getLinkColor = (isActiveLink) => {
             />
 
             {/* MOBILE LOGO */}
-            <span className="md:hidden font-baloo font-extrabold text-xl text-deep-blue">
-              Cuddle Crew
-            </span>
+            <div className="md:hidden">
+              <Image
+                src="/Cuddle_Crew_Logo.svg"
+                alt="Cuddle Crew Logo"
+                width={160}
+                height={160}
+                className="rounded-lg"
+                priority
+              />
+            </div>
           </Link>
 
           {/* MOBILE MENU BUTTON */}
@@ -230,7 +238,7 @@ const getLinkColor = (isActiveLink) => {
             {/* BUTTON */}
             <li>
               <Link
-                href="/admission_form"
+                href="/admission"
                 onClick={() => setIsMenuOpen(false)}
                 className={`
                   inline-block

@@ -4,6 +4,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 
+
 export default function AdmissionPage() {
   const [isParentMember, setIsParentMember] = useState("no");
   const [formData, setFormData] = useState({

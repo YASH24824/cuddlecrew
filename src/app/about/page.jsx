@@ -255,7 +255,7 @@ export default function AboutPage() {
           transition: width 0.3s ease;
         }
 
-        .nav-links a:hover::after,
+        .nav-links a:hover::after, 
         .nav-links a.active::after {
           width: 100%;
         }
